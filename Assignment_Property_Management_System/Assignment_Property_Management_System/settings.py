@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-l7abc$ri!-u3dofp-3h8c+-&f3$@#_oe)o*rx!uchfqv1k^m*a
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'testserver']
 
 
 # Application definition
@@ -38,10 +38,10 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
+    'rest_framework_simplejwt',
     'property',
     'tenacny',
     'accounts',
-
 ]
 
 MIDDLEWARE = [

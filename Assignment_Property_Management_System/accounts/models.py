@@ -1,12 +1,11 @@
 from django.db import models
 
-# Create your models here.
-# user/staff
+
+# Staff login identity for the property management system.
 class User(models.Model):
+    username = models.CharField(max_length=150, unique=True, default="")
     email = models.EmailField(unique=True)
+    password = models.CharField(max_length=128, default="")
 
-
-class Members(models.Model):
-    full_name = models.CharField(max_length=100)
-    email = models.EmailField(unique=True)
-    user = models.ForeignKey(User,on_delete=models.CASCADE)
+    def __str__(self):
+        return f"{self.username} ({self.email})"

@@ -2,7 +2,7 @@ from decimal import Decimal
 
 from django.core.exceptions import ValidationError
 from django.db import models
-from Assignment_Property_Management_System.accounts.models import User
+from accounts.models import User
 # Create your models here.
 
 # Members represent the tenants or individuals who are part of the property management system.

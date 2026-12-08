@@ -18,7 +18,7 @@ class Unit(models.Model):
         AVAILABLE = 'available', 'Available'
         OCCUPIED = 'occupied', 'Occupied'
     property = models.ForeignKey(Property,on_delete=models.CASCADE)
-    unit_number = models.charField(max_length=10)
+    unit_number = models.CharField(max_length=10)
     monthly_rent = models.DecimalField(max_digits=10, decimal_places=2)
     status = models.CharField(max_length=10, choices=Status.choices, 
                               default=Status.AVAILABLE)
