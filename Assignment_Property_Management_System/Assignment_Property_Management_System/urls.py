@@ -16,9 +16,14 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
+from property.urls import units_urlpatterns
+from tenacny.urls import contracts_urlpatterns, members_urlpatterns
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/auth/', include('accounts.urls')),
-    path('api/property/', include('property.urls')),
+    path('api/properties/', include('property.urls')),
+    path('api/units/', include(units_urlpatterns)),
+    path('api/members/', include(members_urlpatterns)),
+    path('api/contracts/', include(contracts_urlpatterns)),
 ]
