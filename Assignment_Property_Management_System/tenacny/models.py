@@ -57,7 +57,7 @@ class Contract(models.Model):
             (self.end_date.year - self.start_date.year) * 12
             + (self.end_date.month - self.start_date.month)
         )
-        # Count a partial final month (e.g. Jan 1 → Dec 31 = 12 months)
+        
         if self.end_date.day > self.start_date.day:
             months += 1
 
