@@ -54,7 +54,8 @@ class UnitView(APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
     def get(self,request):
-        # return all units, can filter by status like ?status=available
+        # return all units, 
+        # can filter by status like ?status=available
         units = Unit.objects.all()
         status_filter = request.query_params.get('status')
         if status_filter:

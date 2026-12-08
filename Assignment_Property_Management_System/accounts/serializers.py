@@ -9,7 +9,6 @@ AuthUser = get_user_model()
 
 class AppTokenObtainPairSerializer(TokenObtainPairSerializer):
     # login using accounts.User username or email
-
     def validate(self, attrs):
         username = (attrs.get('username') or '').strip()
         password = (attrs.get('password') or '').strip()
@@ -26,7 +25,7 @@ class AppTokenObtainPairSerializer(TokenObtainPairSerializer):
         if not check_password(password, app_user.password):
             raise serializers.ValidationError('No active account found with the given credentials')
 
-        # keep django auth user in sync for jwt
+        
         auth_user, created = AuthUser.objects.get_or_create(
             username=app_user.username,
             defaults={'email': app_user.email or ''},
